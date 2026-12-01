@@ -16,7 +16,7 @@ if !(hyprctl clients | grep -q "$1") ; then
       name="vesktop" 
       ;;
     "supProd")
-      name="superproductivity"
+      name="super-productivity"
   esac
   hyprctl dispatch exec $name
 
