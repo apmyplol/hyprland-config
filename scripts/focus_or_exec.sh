@@ -18,9 +18,9 @@ if !(hyprctl clients | grep -q "$1") ; then
     "supProd")
       name="super-productivity"
   esac
-  hyprctl dispatch exec $name
+  hyprctl dispatch "hl.dsp.exec_cmd('$name')"
 
 else
   notify-send "focusing $1"
 fi
-hyprctl dispatch workspace "name:$1"
+hyprctl dispatch "hl.dsp.focus({workspace='name:$1'})"
