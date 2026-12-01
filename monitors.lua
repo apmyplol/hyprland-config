@@ -7,14 +7,14 @@
 local mon1 = "HDMI-A-1"
 local mon2 = "DP-3"
 hl.monitor({
-  output = "$mon1",
+  output = mon1,
   mode = "1920x1080",
   position = "0x0",
   scale = "1",
 })
 
 hl.monitor({
-  output = "$mon2",
+  output = mon2,
   mode = "1920x1200",
   position = "1920x-550",
   scale = "1",

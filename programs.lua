@@ -9,3 +9,5 @@ local fileManager = "kitty --class ranger-exp spf"
 local lazygit = "kitty --class lazygit lazygit"
 -- $menu = wofi --show drun
 local menu = "/home/afa/.config/rofi/launchers/type-7/launcher.sh"
+
+return { fileManager = fileManager, lazygit = lazygit, menu = menu, terminal = terminal }
