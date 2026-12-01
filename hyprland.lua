@@ -3,20 +3,14 @@
 -- Source: ~/.config/hypr/monitors.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("monitors")
 
--- Source: ~/.config/hypr/programs.conf — convert this file to Lua and ensure it is on Lua's package.path.
-require("programs")
+hl.bind("SUPER" .. " + RETURN", hl.dsp.exec_cmd("kitty"), { description = "spawn terminal" })
 
--- Source: ~/.config/hypr/autostart-env.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("autostart-env")
 
--- Source: ~/.config/hypr/look-feel.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("look-feel")
 
--- Source: ~/.config/hypr/input.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("input")
 
--- Source: ~/.config/hypr/keybinds.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("keybinds")
 
--- Source: ~/.config/hypr/windows-workspaces.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("windows-workspaces")
