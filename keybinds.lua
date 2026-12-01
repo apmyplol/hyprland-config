@@ -26,15 +26,15 @@ hl.bind(mainMod .. " + U", hl.dsp.focus({ urgent_or_last = true }))
 hl.bind(mainMod .. " + E", hl.dsp.workspace.toggle_special("explorer"), { description = "focus file manager workspace" })
 hl.bind(mainMod .. " + G", hl.dsp.workspace.toggle_special("lazygit"), { description = "focus lazygit workspace" })
 -- Focusing and moving windows with mainMod + vim movement
-hl.bind(mainMod .. " + $l", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + $r", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + $u", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + $d", hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + " .. l, hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + " .. r, hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + " .. u, hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + " .. d, hl.dsp.focus({ direction = "down" }))
 
-hl.bind(mainMod .. " + Shift_L + $l", hl.dsp.window.move({ direction = "l" }))
-hl.bind(mainMod .. " + Shift_L + $r", hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + Shift_L + $u", hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + Shift_L + $d", hl.dsp.window.move({ direction = "d" }))
+hl.bind(mainMod .. " + Shift_L + " .. l, hl.dsp.window.move({ direction = "l" }))
+hl.bind(mainMod .. " + Shift_L + " .. r, hl.dsp.window.move({ direction = "r" }))
+hl.bind(mainMod .. " + Shift_L + " .. u, hl.dsp.window.move({ direction = "u" }))
+hl.bind(mainMod .. " + Shift_L + " .. d, hl.dsp.window.move({ direction = "d" }))
 
 -- Switch workspaces with mainMod + [0-9]
 hl.bind(mainMod .. " + 1", hl.dsp.focus({ workspace = 1 }))
