@@ -11,112 +11,48 @@ local v = require("vars")
 local mon1 = v.mon1
 local mon2 = v.mon2
 
-hl.workspace_rule({
-  workspace = "1",
-  monitor = mon1,
-  default = true,
-})
-
-hl.workspace_rule({
-  workspace = "2",
-  monitor = mon2,
-  default = true,
-})
-
-hl.workspace_rule({
-  workspace = "3",
-  monitor = mon1,
-})
-
-hl.workspace_rule({
-  workspace = "4",
-  monitor = mon2,
-})
-
-hl.workspace_rule({
-  workspace = "5",
-  monitor = mon1,
-})
-
-hl.workspace_rule({
-  workspace = "6",
-  monitor = mon2,
-})
-
-hl.workspace_rule({
-  workspace = "7",
-  monitor = mon1,
-})
-
-hl.workspace_rule({
-  workspace = "8",
-  monitor = mon2,
-})
-
-hl.workspace_rule({
-  workspace = "9",
-  monitor = mon1,
-})
-
-hl.workspace_rule({
-  workspace = "10",
-  monitor = mon2,
-})
+for i = 1, 10, 1 do
+  hl.workspace_rule({
+    workspace = i + 1,
+    monitor = (i % 2 == 0) and mon1 or mon2
+  })
+end
 
 -- Windows for clipboard manager clipse
 
 hl.window_rule({
   match = {
-    class = "(clipse)",
+    class = "^clipse$",
   },
   float = true,
   size = "622 652",
 })
 
-hl.bind("SUPER + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))
 
--- workspaces for certain applications
---explorer
-hl.workspace_rule({
-  workspace = "special:explorer",
-  --on_workspace_created = "exec " .. p.fileManager,
-})
 
-hl.window_rule({
-  match = {
-    class = "^(ranger-exp)$",
-  },
-  workspace = "special:explorer",
-})
+-- this automatically launches the programs when focusing the following workspaces.
+local workspace_programs = {
+  ["special:explorer"] = { v.fileManager, {} },
+  ["special:lazygit"] = { v.lazygit, {} },
+}
 
---windowrulev2 = workspace e+0, onworkspace:special:explorer
-hl.window_rule({
-  match = {
-    workspace = "special:explorer",
-  },
-  workspace = "0",
-})
+hl.on("workspace.created", function(ws)
+  if not ws.is_empty then return end
 
---special for lazygit
-hl.workspace_rule({
-  workspace = "special:lazygit",
-  -- on_workspace_created = "exec " .. p.lazygit,
-})
+  local program = workspace_programs[ws.addressable_name]
+  if not program then return end
 
-hl.window_rule({
-  match = {
-    title = "^(lazygit)$",
-  },
-  workspace = "special:explorer",
-})
+  local cmd, rules = table.unpack(program)
 
---windowrulev2 = workspace e+0, onworkspace:special:explorer
-hl.window_rule({
-  match = {
-    workspace = "special:lazygit",
-  },
-  workspace = "0",
-})
+  -- Shallow-copy the rules table
+  -- Without the copy, it would modify the original table in workspace_programs
+  local shallow_rules = {}
+  for k, v in pairs(rules) do shallow_rules[k] = v end
+  shallow_rules.workspace = ws.addressable_name .. " silent"
+
+  hl.exec_cmd(cmd, shallow_rules)
+end)
+
 
 -- Discord
 hl.workspace_rule({
@@ -131,28 +67,16 @@ hl.window_rule({
   workspace = "name:discord",
 })
 
--- YT-Music
-hl.workspace_rule({
-  workspace = "name:yt-music",
-  monitor = mon2,
-})
-
-hl.window_rule({
-  match = {
-    initial_title = "^(YouTube Music)$",
-  },
-  workspace = "name:yt-music",
-})
 
 -- anytype
 hl.workspace_rule({
   workspace = "name:anytype",
-  monitor = mon1,
+  monitor = "HDMI-A-1",
 })
 
 hl.window_rule({
   match = {
-    class = "(anytype)$",
+    class = "anytype",
   },
   workspace = "name:anytype",
 })
@@ -165,7 +89,7 @@ hl.workspace_rule({
 
 hl.window_rule({
   match = {
-    class = "(superproductivity-bin)$",
+    class = "superproductivity-bin",
   },
   workspace = "name:supProd",
 })

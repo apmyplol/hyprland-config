@@ -20,12 +20,13 @@ hl.bind("Control_L + " .. mainMod .. " + SPACE", hl.dsp.window.float({ action = 
   { description = "Toggle floating" })
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(v.menu), { description = "app launcher" })
 hl.bind(mainMod .. " + U", hl.dsp.focus({ urgent_or_last = true }))
-
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("kitty --class clipse -e 'clipse'"))
 -- bind = $mainMod, P, pseudo, #dwindle
 -- bind = Shift $mainMod, J, togglesplit, # dwindle
 
 hl.bind(mainMod .. " + E", hl.dsp.workspace.toggle_special("explorer"), { description = "focus file manager workspace" })
 hl.bind(mainMod .. " + G", hl.dsp.workspace.toggle_special("lazygit"), { description = "focus lazygit workspace" })
+
 -- Focusing and moving windows with mainMod + vim movement
 hl.bind(mainMod .. " + " .. l, hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + " .. r, hl.dsp.focus({ direction = "right" }))
@@ -38,10 +39,9 @@ hl.bind(mainMod .. " + Shift_L + " .. u, hl.dsp.window.move({ direction = "u" })
 hl.bind(mainMod .. " + Shift_L + " .. d, hl.dsp.window.move({ direction = "d" }))
 
 -- Switch workspaces with mainMod + [0-9]
-for i = 1, 10 do
-  local key = i % 10
-  hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-  hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+for i = 1, 9 do
+  hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+  hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
 
@@ -76,9 +76,6 @@ hl.bind(mainMod .. " + A", hl.dsp.submap("applications"), { description = "start
 hl.define_submap("applications", function()
   hl.bind("a", hl.dsp.exec_cmd("focus_or_exec.sh anytype"))
   hl.bind("a", hl.dsp.submap("reset"))
-
-  hl.bind("m", hl.dsp.exec_cmd("./scripts/focus_or_exec.sh \"yt-music\""))
-  hl.bind("m", hl.dsp.submap("reset"))
 
   hl.bind("d", hl.dsp.exec_cmd("./scripts/focus_or_exec.sh \"discord\""))
   hl.bind("d", hl.dsp.submap("reset"))
